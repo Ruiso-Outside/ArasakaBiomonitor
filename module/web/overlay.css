@@ -5,8 +5,8 @@
 .ovx-s-fps { padding: 4px 12px; display: inline-flex; align-items: baseline; gap: 5px; }
 
 /* temas */
-.ovx-neon { background: rgba(15, 13, 13, .82); border: 1px solid color-mix(in srgb, var(--p-accent) 55%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--p-accent) 35%, transparent); }
-.ovx-neon .ovx-k { color: var(--p-accent); } .ovx-neon .ovx-fps, .ovx-neon .ovx-big { color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, .6); }
+.ovx-neon { background: rgba(15, 13, 13, .82); border: 1px solid color-mix(in srgb, var(--p-accent) 55%, transparent); box-shadow: none; }
+.ovx-neon .ovx-k { color: var(--p-accent-2); } .ovx-neon .ovx-fps, .ovx-neon .ovx-big { color: #22d3ee; }
 .ovx-neon .ovx-spark polyline { stroke: #22d3ee; }
 .ovx-dark { background: rgba(17, 15, 15, .9); border: 1px solid rgba(255, 255, 255, .1); }
 .ovx-dark .ovx-k { color: var(--p-accent-2); } .ovx-dark .ovx-fps, .ovx-dark .ovx-big { color: #ffffff; }
@@ -36,8 +36,8 @@
 .ovx-t { font-weight: 600; opacity: .9; }
 
 /* cores de alerta */
-.ovx .ok { color: #4ade80 !important; text-shadow: none; }
-.ovx .warn { color: #fbbf24 !important; text-shadow: none; }
-.ovx .bad { color: #f87171 !important; text-shadow: none; }
+.ovx .ok { color: var(--p-ok) !important; text-shadow: none; }
+.ovx .warn { color: var(--p-warn) !important; text-shadow: none; }
+.ovx .bad { color: var(--p-err) !important; text-shadow: none; }
 .ovx-alert { animation: ovx-blink 1s steps(2, start) infinite; }
 @keyframes ovx-blink { 50% { opacity: .45; } }
