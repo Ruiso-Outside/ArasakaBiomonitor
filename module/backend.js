@@ -9,6 +9,7 @@ const http = require("http");
 const net = require("net");
 const os = require("os");
 const path = require("path");
+const { readJson, writeJson } = require("./safe-file");
 const crypto = require("crypto");
 const { spawn } = require("child_process");
 
@@ -50,7 +51,7 @@ exports.activate = (ctx) => {
   const SETTINGS = path.join(ctx.dataDir, "settings.json");
   const ENGINE_DIR = path.join(ctx.dir, "engine");
   let settings = merge(DEFAULTS, readJson(SETTINGS, {}));
-  const save = () => { fs.mkdirSync(path.dirname(SETTINGS), { recursive: true }); fs.writeFileSync(SETTINGS, JSON.stringify(settings, null, 2)); };
+  const save = () => { writeJson(SETTINGS, settings, 2); };
 
   // ---------------------------------------------------------------- motor
   let eng = null; // { proc, sock, admin, ... }
@@ -105,7 +106,7 @@ exports.activate = (ctx) => {
       tips: require("./bench").tips({ facts: bench.facts || {}, telemetry, powerPlan: powerPlan(), engine }) };
     bench.last = entry;
     bench.history = [{ at: entry.at, overall: sc.overall, single: sc.single, multi: sc.multi, memory: sc.memory, tier: sc.tier.name }, ...bench.history].slice(0, 30);
-    try { fs.writeFileSync(BENCH_FILE, JSON.stringify(bench.history, null, 2)); } catch { /* sem disco */ }
+    try { writeJson(BENCH_FILE, bench.history, 2); } catch { /* sem disco */ }
     ctx.emit("bench", benchPublic());
     scheduleIdleStop();
   }
@@ -634,9 +635,6 @@ exports.activate = (ctx) => {
   });
 };
 
-function readJson(file, fallback) {
-  try { return JSON.parse(fs.readFileSync(file, "utf8").replace(/^﻿/, "")); } catch { return fallback; }
-}
 function merge(base, patch) {
   const out = Array.isArray(base) ? [...base] : { ...base };
   for (const [k, v] of Object.entries(patch || {})) {
