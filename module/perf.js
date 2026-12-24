@@ -1,6 +1,6 @@
 // InfoHardware · desempenho de cada partida: enquanto um jogo (avisado pelo Piphin Jogos) está aberto e o motor está
 // ligado, junta FPS, 1% low, temperaturas e uso a cada leitura; quando o jogo fecha, guarda um resumo por jogo.
-const fs = require("fs");
+const { readJson, writeJson } = require("./safe-file");
 
 const MAX_SESSIONS = 30;
 const CAPS = [30, 60, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 360];
@@ -8,9 +8,8 @@ const isNum = (v) => typeof v === "number" && isFinite(v);
 const r1 = (v) => (isNum(v) ? Math.round(v * 10) / 10 : null);
 
 function createPerf(file) {
-  let db = { games: {} };
-  try { db = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* primeira vez */ }
-  const save = () => { try { fs.writeFileSync(file, JSON.stringify(db)); } catch { /* sem disco */ } };
+  let db = readJson(file, { games: {} });
+  const save = () => { try { writeJson(file, db); } catch { /* sem disco */ } };
   let cur = null;
 
   const acc = () => ({ n: 0, sum: 0, sq: 0, min: Infinity, max: -Infinity });
