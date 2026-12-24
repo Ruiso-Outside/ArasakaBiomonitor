@@ -470,7 +470,7 @@ function renderSettings() {
       ${row("keyboard", "Atalhos", "Funcionam de qualquer lugar, inclusive dentro do jogo.", `<span class="row faint" style="font-size:12.5px">Overlay <kbd>${esc(st.hotkeys.overlay)}</kbd> · Gravar <kbd>${esc(st.hotkeys.record)}</kbd></span>`)}
     </div></div>`;
   $("#sInt").onchange = (ev) => call("settings", { interval: Number(ev.target.value) }).then((s) => { S.settings = s; toast("Intervalo salvo", "ok"); });
-  $("#sAdm").onchange = (ev) => call("settings", { admin: ev.target.checked }).then((s) => { S.settings = s; });
+  if ($("#sAdm")) $("#sAdm").onchange = (ev) => call("settings", { admin: ev.target.checked }).then((s) => { S.settings = s; });
 }
 
 // ------------------------------------------------------------------ ações
